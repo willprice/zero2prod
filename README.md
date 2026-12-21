@@ -17,6 +17,7 @@ The [`cargo setup` alias](.cargo/config.toml) installs developer tooling.
 
 - `cargo run` - run the application
 - `cargo test` - run the tests
+- `cargo fmt -- --check` - ensure the code is formatted
 - `cargo watch -x test` - rerun tests when files change
 - `cargo deny check` - check dependencies against the rules in `deny.toml`
 - `cargo llvm-cov` - generate code coverage
