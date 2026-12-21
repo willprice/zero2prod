@@ -2,5 +2,9 @@
 name = "zero2prod"
 version = "0.1.0"
 edition = "2024"
+license = "Apache-2.0"
 
 [dependencies]
+actix-web = { version = "4", default-features = false, features = [
+    "macros", "unicode"
+] }
