@@ -28,9 +28,11 @@ jobs:
       - name: Cache Cargo downloads and coverage builds
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
+          # Cargo needs its cache marker to clean restored coverage builds safely.
           path: |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
+            target/llvm-cov-target/CACHEDIR.TAG
             target/llvm-cov-target/debug
           key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
           restore-keys: |
