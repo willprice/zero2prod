@@ -8,3 +8,4 @@ license = "Apache-2.0"
 actix-web = { version = "4", default-features = false, features = [
     "macros", "unicode"
 ] }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
