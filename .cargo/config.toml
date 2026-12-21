@@ -1,0 +1,2 @@
+[alias]
+setup = "install --locked cargo-watch@8.5.3 cargo-deny@0.22.3 cargo-llvm-cov@0.9.4"
