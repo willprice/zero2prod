@@ -5,17 +5,25 @@ on: [push, pull_request]
 permissions:
   contents: read
 
+# Steps in a job share a runner and are not a security boundary.
+# Scope deployment credentials and elevated permissions to a separate job.
 jobs:
-  coverage:
+  check:
     runs-on: ubuntu-latest
     container: rust:1-bookworm
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Install Rust components and development tools
-        run: |
-          rustup toolchain install
-          cargo setup
+      - name: Install Rust components
+        run: rustup toolchain install
+
+      - name: Install prebuilt coverage and dependency tools
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2
+        with:
+          tool: cargo-llvm-cov,cargo-deny
+          fallback: none
 
       - name: Run tests with coverage
         run: cargo llvm-cov --locked --html
@@ -32,3 +40,6 @@ jobs:
           name: coverage
           path: target/llvm-cov/html/
           if-no-files-found: error
+
+      - name: Check dependencies
+        run: cargo deny check
