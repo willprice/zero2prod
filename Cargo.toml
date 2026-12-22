@@ -12,3 +12,6 @@ actix-web = { version = "4", default-features = false, features = [
     "macros", "unicode"
 ] }
 tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+
+[dev-dependencies]
+reqwest = "0.13.5"
