@@ -71,3 +71,42 @@ jobs:
 
       - name: Check dependencies
         run: cargo deny check
+
+  build:
+    needs: check
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build Linux x86-64 release binary
+        run: |
+          cargo build --locked --release --bin zero2prod
+          tar -C target/release -czf zero2prod-linux-x86_64.tar.gz zero2prod
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: zero2prod-linux-x86_64.tar.gz
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" zero2prod-linux-x86_64.tar.gz \
+            --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

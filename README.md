@@ -23,3 +23,17 @@ The [`cargo setup` alias](.cargo/config.toml) installs developer tooling.
 - `cargo llvm-cov` - generate code coverage
 - `cargo clippy` - run clippy lints 
 - `cargo build` - build an executable binary of the application.
+
+## Releases
+
+Push a new tag starting with `v` on the commit you want to release.
+For example, to release the current commit as `v0.1.0`, run
+
+```sh
+git tag -a v0.1.0 -m "Release v0.1.0"
+git push origin v0.1.0
+```
+
+After the checks pass, GitHub Actions publishes a GitHub Release with generated
+notes and `zero2prod-linux-x86_64.tar.gz`. Ordinary branch pushes and pull
+requests run the checks without publishing a release.
